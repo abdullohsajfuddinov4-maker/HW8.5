@@ -16,6 +16,7 @@ async def create_book(db: AsyncSession, book: schema.BookCreate):
     return db_book
 
 
+
 async def get_books(db: AsyncSession):
     result = await db.execute(select(models.Book))
     return list(result.scalars().all())
